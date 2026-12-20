@@ -4,7 +4,7 @@ RoomIQ is a polished, responsive campus study-space reservation application with
 
 ## Run locally
 
-Requires Node.js 22.5 or newer. Copy `.env.example` to `.env`, set `ROOMIQ_ADMIN_EMAIL` to the account that should administer rooms, and choose an unused `PORT` (3001 is a common local choice if 3000 is busy). In PowerShell from the project folder, run `npm.cmd start`; on macOS/Linux run `npm start`. Then open the local URL for your configured port.
+Requires Node.js 22.5 or newer. Optional settings can be provided in a local `.env` file (the file is ignored by Git). Set `ROOMIQ_ADMIN_EMAIL` to the account that should administer rooms, and choose an unused `PORT` (3001 is a common local choice if 3000 is busy). Without a `.env` file, the app uses its default settings. In PowerShell from the project folder, run `npm.cmd start`; on macOS/Linux run `npm start`. Then open the local URL for your configured port.
 
 Register using the exact email in `ROOMIQ_ADMIN_EMAIL` to receive administrator access. The database is preloaded with generated demo rooms so booking can be tried immediately. The admin can add or remove room records. Student accounts can create dated bookings and cancel their own upcoming bookings.
 
