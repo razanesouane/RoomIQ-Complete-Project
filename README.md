@@ -1,44 +1,135 @@
-# RoomIQ
+# RoomIQ – Study Space Reservation System
 
-RoomIQ is a polished, responsive campus study-space reservation application with a photographic study-space hero background. Students create accounts, browse 12 generated demo rooms, and reserve spaces for a date and time. Administrators can add and remove rooms and view reservations. Accounts, inventory, sessions, and bookings are stored in SQLite.
+## 1. Project Overview
 
-## Run locally
+RoomIQ is a responsive study-space reservation app for an AUI student-use scenario. Students can browse generated demo rooms, describe the kind of space they need, get ranked suggestions, and create and manage reservations. The room list and bookings are local demo data; the app is not connected to AUI's official room systems.
 
-Requires Node.js 22.5 or newer. From the project folder, run `npm.cmd start` in PowerShell or `npm start` on macOS/Linux, then open `http://localhost:3000`. To enable administrator controls, set `ROOMIQ_ADMIN_EMAIL` to the email you will use to register before starting the server. In PowerShell, run `$env:ROOMIQ_ADMIN_EMAIL="admin@example.com"` before `npm.cmd start`; on macOS/Linux, run `ROOMIQ_ADMIN_EMAIL="admin@example.com" npm start`. If port 3000 is busy, use port 3001 by setting `PORT=3001` (PowerShell: `$env:PORT="3001"`; macOS/Linux: `PORT=3001`).
+## 2. Problem Statement
 
-Register using the exact email in `ROOMIQ_ADMIN_EMAIL` to receive administrator access. Without that setting, registered accounts use the student role. The database is preloaded with generated demo rooms so booking can be tried immediately. The admin can add or remove room records. Student accounts can create dated bookings and cancel their own upcoming bookings.
+Students may have difficulty finding study spaces that fit their group size, preferred atmosphere, location, and equipment needs. Booking a suitable space can also be frustrating when another reservation already occupies the requested time. RoomIQ demonstrates a way to browse spaces, reserve a time, and see alternatives when a conflict occurs.
 
-## Features
+## 3. Objectives
 
-- Account creation and sign-in with scrypt password hashing and expiring bearer sessions.
-- Admin-managed room inventory with building, floor, capacity, type, quiet level, and features.
-- Dated reservations with duration and group size validation.
-- Backend overlap checks prevent two users from reserving the same room at the same time.
-- User-scoped booking list and cancellation; admin reservation overview.
-- Home, Explore, My Bookings, and Profile views with a schematic map grouped by the demo rooms' building names.
-- Rule-based ideal-space recommendations using group size, room type, quiet level, and requested features; shows alternatives when no capacity match is found.
-- When a booking time conflicts, the app offers other rooms at that time and other available times in the selected room.
-- SQLite database at `data/roomiq-app.sqlite`. Set `ROOMIQ_DATA_DIR` to use a persistent data directory.
+- Make it easier to browse and compare study spaces.
+- Recommend suitable rooms using the student's stated needs and room attributes.
+- Let registered users create, review, and cancel their own reservations.
+- Prevent overlapping reservations for the same room.
+- Offer other rooms or times after a booking conflict.
 
-## API
+## 4. Main Features
 
-- `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
-- `GET /api/me`
-- `GET /api/rooms` (signed in)
-- `GET /api/availability?roomId=...&date=YYYY-MM-DD&start=HH:MM&duration=60&people=1` (signed in)
-- `POST /api/rooms` and `DELETE /api/rooms/:id` (administrator only)
-- `GET /api/bookings`, `POST /api/bookings`, `POST /api/bookings/:id/cancel`
-- `GET /api/admin/bookings` (administrator only)
-- `GET /api/health`
+- Account registration and sign-in with hashed passwords.
+- Search and browse 12 generated demo rooms by name, building, floor, and features.
+- Rule-based room recommendations from a free-text study-space description, group size, room type, quiet level, and listed equipment.
+- Reservation creation with date, time, duration, and group size.
+- Booking conflict validation, with alternative rooms and times when available.
+- My Bookings view and cancellation of upcoming reservations.
+- Profile view and administrator tools for adding/removing rooms and viewing reservations.
+- Explore view with a schematic map grouped by the demo room building labels, plus a local photographic hero image.
 
-## Architecture and limitations
+Room sharing, QR check-in, live AUI availability, and official AUI authentication are not implemented.
 
-The browser frontend in `app.html` is served by the Node.js backend. It uses the local hero image at `assets/study-space.jpg` and calls JSON API routes for authentication, room inventory, availability alternatives, and bookings. Recommendation matching runs in the browser using room attributes; it does not call an AI model service. The API applies permissions and booking conflict checks and stores records in SQLite. The Explore map is schematic and groups listed rooms by their building labels; it is not an official campus map. See `architecture.mmd`.
+## 5. Technology Stack
 
-This is a functioning standalone reservation application with generated demo room inventory. It is not connected to AUI's official room inventory, schedules, authentication, or booking system. Demo reservations are not official campus bookings. Connecting to AUI requires authorized access to its system or data feed. The built-in login is RoomIQ account login, not AUI single sign-on. The recommendation feature is rule based, not a model API.
+- **Frontend:** HTML, CSS, and browser JavaScript in `app.html`.
+- **Backend:** Node.js HTTP server in `server.js`.
+- **Database:** SQLite, stored locally at `data/roomiq-app.sqlite`.
+- **Recommendation logic:** Client-side, rule-based matching. It does not call an AI model or external AI service.
+- **Version control:** Git and GitHub.
+- **Deployment:** No public deployment is configured yet; the app currently runs locally.
 
-For public deployment, use a Node-capable host, set `ROOMIQ_ADMIN_EMAIL`, and attach persistent storage for the SQLite database. Use HTTPS and maintain backups. GitHub Pages alone cannot run this backend.
+## 6. Software Architecture
 
-## Usability testing
+RoomIQ uses a client-server architecture with a small layered separation:
 
-Document real participant sessions, tasks, observations, and changes before reporting usability testing as completed. No validated study results are included here.
+1. The browser frontend renders the views and sends JSON requests to the backend.
+2. The Node.js HTTP API handles account sessions, authorization, room data, reservations, and conflict checks.
+3. SQLite stores user accounts, room inventory, sessions, and bookings on the server.
+
+The room matcher runs in the browser and ranks the rooms returned by the API. The API checks booking availability and returns alternate rooms/times after a conflict. The backend serves the frontend and its local assets. See [`architecture.mmd`](architecture.mmd) for the implementation diagram.
+
+This architecture suits a small standalone app because the browser handles presentation while the server centralizes authentication, permissions, and reservation rules. SQLite provides persistent local storage without a separate database service.
+
+## 7. Installation and Setup
+
+### Prerequisites
+
+- Node.js 22.5 or newer.
+- Git, if cloning the repository.
+
+### Steps
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/razanesouane/RoomIQ-Complete-Project.git
+   cd RoomIQ-Complete-Project
+   ```
+
+2. Start the app. No third-party packages need to be installed:
+
+   ```bash
+   npm start
+   ```
+
+   On Windows PowerShell, use `npm.cmd start` if PowerShell blocks the npm script.
+
+3. Open [http://localhost:3000](http://localhost:3000).
+
+To enable the administrator role, set `ROOMIQ_ADMIN_EMAIL` to the email that will be used to register **before** starting the server. PowerShell:
+
+```powershell
+$env:ROOMIQ_ADMIN_EMAIL = "admin@example.com"
+npm.cmd start
+```
+
+macOS/Linux:
+
+```bash
+ROOMIQ_ADMIN_EMAIL="admin@example.com" npm start
+```
+
+If port 3000 is already in use, set `PORT` to another unused port, such as 3001, and open that port in the browser. In PowerShell, run `$env:PORT = "3001"` before `npm.cmd start`; on macOS/Linux, run `PORT=3001 npm start`.
+
+The app creates its SQLite database under `data/` when it starts. The preloaded room inventory is generated demo content, not official AUI data.
+
+## 8. How to Use
+
+1. Create an account or sign in.
+2. On Home, describe the space you need and review the best match and alternatives.
+3. Explore rooms and their listed capacity, building, floor, and features.
+4. Choose a room and submit a reservation with a date, time, duration, and group size.
+5. If the requested room/time conflicts with an existing booking, choose an offered alternative room or time and confirm again.
+6. Open My Bookings to review or cancel an upcoming reservation.
+
+## 9. Usability Testing
+
+No validated usability study results are currently recorded. Before submission, the team should test tasks such as account creation, finding a quiet room for a group, creating a booking, handling a booking conflict, and cancelling a reservation. Record participant feedback and the changes made; do not report planned tests as completed tests.
+
+## 10. Team Members and Contributions
+
+Only contributions that have been confirmed are listed here. Team members should fill in or correct their own work before submission.
+
+| Team member | Contribution |
+|---|---|
+| Razane | Repository ownership and RoomIQ application integration. Confirm any additional implementation work. |
+| Malak | Product feedback on Home/Explore/Profile/My Bookings navigation, space matching, and booking-conflict alternatives. |
+| Kenza | Add confirmed contribution before submission. |
+| Rim | Add confirmed contribution before submission. |
+| Meryem | Add confirmed contribution before submission. |
+
+## 11. Limitations and Future Improvements
+
+- The 12 rooms are generated demo inventory; availability is not connected to AUI systems.
+- The recommendation matcher is rule-based and does not use a machine-learning model or generative AI service.
+- The Explore map is schematic, not an official campus map.
+- Room sharing, QR check-in, and AUI single sign-on are not implemented.
+- A future version could connect to authorized live room data, add a real campus map, provide verified university authentication, and evaluate or extend recommendations with an AI service.
+
+## 12. Deployment
+
+No public deployment URL is available yet. The application currently runs locally at `http://localhost:3000` by default. A production deployment needs a Node.js-capable host and persistent storage for SQLite.
+
+## 13. Repository
+
+**GitHub:** [razanesouane/RoomIQ-Complete-Project](https://github.com/razanesouane/RoomIQ-Complete-Project)
