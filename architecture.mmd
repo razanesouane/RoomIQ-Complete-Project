@@ -6,4 +6,8 @@ flowchart LR
   API --> PERM[Role checks and booking conflict validation]
   API --> DB[(SQLite<br/>users rooms bookings sessions)]
   UI -->|room search, dated bookings, cancellation| API
+  UI -->|ideal-space description| MATCH[Rule-based room matcher<br/>capacity, type, quiet, features]
+  MATCH -->|best match and ranked alternatives| UI
+  UI -->|booking conflict alternatives| API
+  API -->|available rooms and times| UI
   H[Authorized room data entry] -->|admin adds verified inventory| API

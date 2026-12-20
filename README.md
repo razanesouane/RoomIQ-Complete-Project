@@ -15,6 +15,9 @@ Register using the exact email in `ROOMIQ_ADMIN_EMAIL` to receive administrator 
 - Dated reservations with duration and group size validation.
 - Backend overlap checks prevent two users from reserving the same room at the same time.
 - User-scoped booking list and cancellation; admin reservation overview.
+- Home, Explore, My Bookings, and Profile views with a schematic map grouped by the demo rooms' building names.
+- Rule-based ideal-space recommendations using group size, room type, quiet level, and requested features; shows alternatives when no capacity match is found.
+- When a booking time conflicts, the app offers other rooms at that time and other available times in the selected room.
 - SQLite database at `data/roomiq-app.sqlite`. Set `ROOMIQ_DATA_DIR` to use a persistent data directory.
 
 ## API
@@ -22,6 +25,7 @@ Register using the exact email in `ROOMIQ_ADMIN_EMAIL` to receive administrator 
 - `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`
 - `GET /api/me`
 - `GET /api/rooms` (signed in)
+- `GET /api/availability?roomId=...&date=YYYY-MM-DD&start=HH:MM&duration=60&people=1` (signed in)
 - `POST /api/rooms` and `DELETE /api/rooms/:id` (administrator only)
 - `GET /api/bookings`, `POST /api/bookings`, `POST /api/bookings/:id/cancel`
 - `GET /api/admin/bookings` (administrator only)
@@ -29,7 +33,7 @@ Register using the exact email in `ROOMIQ_ADMIN_EMAIL` to receive administrator 
 
 ## Architecture and limitations
 
-The browser frontend in `app.html` is served by the Node.js backend. It uses the local hero image at `assets/study-space.jpg` and calls JSON API routes for authentication, room inventory, and bookings. The API applies permissions and booking conflict checks and stores records in SQLite. See `architecture.mmd`.
+The browser frontend in `app.html` is served by the Node.js backend. It uses the local hero image at `assets/study-space.jpg` and calls JSON API routes for authentication, room inventory, availability alternatives, and bookings. Recommendation matching runs in the browser using room attributes; it does not call an AI model service. The API applies permissions and booking conflict checks and stores records in SQLite. The Explore map is schematic and groups listed rooms by their building labels; it is not an official campus map. See `architecture.mmd`.
 
 This is a functioning standalone reservation application with generated demo room inventory. It is not connected to AUI's official room inventory, schedules, authentication, or booking system. Demo reservations are not official campus bookings. Connecting to AUI requires authorized access to its system or data feed. The built-in login is RoomIQ account login, not AUI single sign-on. The recommendation feature is rule based, not a model API.
 
