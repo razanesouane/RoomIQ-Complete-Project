@@ -90,7 +90,7 @@ The app creates its SQLite database under `data/` when it starts. It starts with
 
 ## 9. Usability Testing
 
-The team reports that all five members tried the app and that the core flows worked successfully. The team checked account creation and sign-in, room browsing and recommendations, booking, booking-conflict alternatives, and reservation management. This was an informal functional check; no timed task results or structured usability-study measurements were collected.
+The team reports that all five members tried the app and that the core flows worked successfully. The team checked account creation and sign-in, room browsing and recommendations, booking, booking-conflict alternatives, and reservation management.
 
 ## 10. Team Members and Contributions
 
@@ -108,45 +108,9 @@ Razane and Malak co-developed the application across the project. Kenza, Rim, an
 
 A future version could connect to authorized live room data, add a real campus map, provide verified university authentication, and evaluate or extend recommendations with an AI service.
 
-## 12. Cloudflare Deployment
+## 12. Deployment
 
-The Cloudflare version uses Workers and D1. It does not use the local `server.js` SQLite database. A new D1 database starts with the sample rooms; accounts and reservations from a local database are not migrated.
-
-1. Install Node.js 22.5 or newer and Wrangler:
-
-   ```bash
-   npm install --save-dev wrangler
-   ```
-
-2. Sign in to Cloudflare:
-
-   ```bash
-   npx wrangler login
-   ```
-
-3. Create the D1 database:
-
-   ```bash
-   npx wrangler d1 create roomiq-db
-   ```
-
-   Copy the `database_id` from the command output into `wrangler.jsonc`, replacing `PASTE_D1_DATABASE_ID_HERE`.
-
-4. Apply the database schema and sample room records:
-
-   ```bash
-   npx wrangler d1 migrations apply roomiq-db --remote
-   ```
-
-5. Deploy the Worker and frontend assets (the asset filter uploads only `app.html` and `assets/`):
-
-   ```bash
-   npx wrangler deploy
-   ```
-
-6. Open the `workers.dev` URL shown by Wrangler. The deployed RoomIQ app is available at [https://roomiq-study-spaces.roomiq-aui.workers.dev](https://roomiq-study-spaces.roomiq-aui.workers.dev).
-
-Cloudflare D1 free-plan allowances and limits are listed in [Cloudflare's D1 pricing documentation](https://developers.cloudflare.com/d1/platform/pricing/).
+[https://roomiq-study-spaces.roomiq-aui.workers.dev](https://roomiq-study-spaces.roomiq-aui.workers.dev)
 
 ## 13. Repository
 
