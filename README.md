@@ -94,15 +94,15 @@ The team reports that all five members tried the app and that the core flows wor
 
 ## 10. Team Members and Contributions
 
-Only contributions that have been confirmed are listed here. Team members should fill in or correct their own work before submission.
+Razane and Malak co-developed the application across the project. Kenza, Rim, and Meryem reviewed the app with them and tested its core flows.
 
 | Team member | Contribution |
 |---|---|
-| Razane | Repository ownership and RoomIQ application integration. Confirm any additional implementation work. |
-| Malak | Product feedback on Home/Explore/Profile/My Bookings navigation, space matching, and booking-conflict alternatives. |
-| Kenza | Add confirmed contribution before submission. |
-| Rim | Add confirmed contribution before submission. |
-| Meryem | Add confirmed contribution before submission. |
+| Razane | Co-developed RoomIQ with Malak, including the interface, backend and database, room matching, booking flow, conflict alternatives, and deployment. |
+| Malak | Co-developed RoomIQ with Razane, including the interface, backend and database, room matching, booking flow, conflict alternatives, and documentation. |
+| Kenza | Reviewed the app with Razane and Malak and tested the core flows. |
+| Rim | Reviewed the app with Razane and Malak and tested the core flows. |
+| Meryem | Reviewed the app with Razane and Malak and tested the core flows. |
 
 ## 11. Future Improvements
 
