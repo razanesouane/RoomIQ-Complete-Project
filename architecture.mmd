@@ -1,13 +1,13 @@
 flowchart LR
   S[Student] --> UI[Responsive web frontend<br/>HTML CSS JavaScript]
-  A[Administrator] --> UI
-  UI --> API[Node.js HTTP API]
-  API --> AUTH[Registration sign-in sessions<br/>scrypt password hashes]
-  API --> PERM[Role checks and booking conflict validation]
-  API --> DB[(SQLite<br/>users rooms bookings sessions)]
-  UI -->|room search, dated bookings, cancellation| API
-  UI -->|ideal-space description| MATCH[Rule-based room matcher<br/>capacity, type, quiet, features]
-  MATCH -->|best match and ranked alternatives| UI
-  UI -->|booking conflict alternatives| API
-  API -->|available rooms and times| UI
-  H[Authorized room data entry] -->|admin adds verified inventory| API
+  UI -->|ideal-space description| MATCH[Rule-based matcher<br/>capacity type quiet features]
+  MATCH -->|best match and alternatives| UI
+
+  UI -->|local development| NODE[Node.js HTTP API<br/>server.js]
+  NODE --> SQLITE[(Local SQLite<br/>users rooms sessions bookings)]
+
+  UI -->|deployed requests| CF[Cloudflare Worker API<br/>worker.js]
+  CF --> D1[(Cloudflare D1<br/>users rooms sessions bookings)]
+  CF --> ASSETS[Cloudflare Assets<br/>app.html and images]
+  UI -->|booking conflict alternatives| CF
+  CF -->|available rooms and times| UI

@@ -24,29 +24,32 @@ Students may have difficulty finding study spaces that fit their group size, pre
 - Reservation creation with date, time, duration, and group size.
 - Booking conflict validation, with alternative rooms and times when available.
 - My Bookings view and cancellation of upcoming reservations.
-- Profile view and administrator tools for adding/removing rooms and viewing reservations.
+- Profile view. The local Node mode has optional administrator room tools; the Cloudflare deployment uses student accounts only.
 - Explore view with a schematic map grouped by the demo room building labels, plus a local photographic hero image.
 
 ## 5. Technology Stack
 
 - **Frontend:** HTML, CSS, and browser JavaScript in `app.html`.
-- **Backend:** Node.js HTTP server in `server.js`.
-- **Database:** SQLite, stored locally at `data/roomiq-app.sqlite`.
+- **Local backend:** Node.js HTTP server in `server.js`.
+- **Local database:** SQLite at `data/roomiq-app.sqlite`.
+- **Cloud deployment backend:** Cloudflare Worker in `worker.js`.
+- **Cloud deployment database:** Cloudflare D1, initialized by `migrations/0001_init.sql`.
 - **Recommendation logic:** Client-side, rule-based matching. It does not call an AI model or external AI service.
 - **Version control:** Git and GitHub.
-- **Deployment:** No public deployment is configured yet; the app currently runs locally.
+- **Deployment:** Cloudflare Workers and D1 configuration is included; the public service still needs to be deployed.
 
 ## 6. Software Architecture
 
-RoomIQ uses a client-server architecture with a small layered separation:
+RoomIQ uses a client-server architecture with a small layered separation. It has two runtime targets that share the same frontend and API behavior:
 
 1. The browser frontend renders the views and sends JSON requests to the backend.
-2. The Node.js HTTP API handles account sessions, authorization, room data, reservations, and conflict checks.
-3. SQLite stores user accounts, room inventory, sessions, and bookings on the server.
+2. For local use, the Node.js HTTP API in `server.js` handles accounts and reservations and stores data in a local SQLite file.
+3. For Cloudflare deployment, `worker.js` handles the same student account and booking API and stores records in the D1 database.
+4. Cloudflare Assets serves `app.html` and the image assets; D1 stores accounts, room inventory, sessions, and bookings. In this mode, passwords use Web Crypto PBKDF2; local Node mode uses scrypt, so local accounts are not portable between databases.
 
-The room matcher runs in the browser and ranks the rooms returned by the API. The API checks booking availability and returns alternate rooms/times after a conflict. The backend serves the frontend and its local assets. See [`architecture.mmd`](architecture.mmd) for the implementation diagram.
+The room matcher runs in the browser and ranks the rooms returned by the API. The API checks booking availability and returns alternate rooms/times after a conflict. See [`architecture.mmd`](architecture.mmd) for the implementation diagram.
 
-This architecture suits a small standalone app because the browser handles presentation while the server centralizes authentication, permissions, and reservation rules. SQLite provides persistent local storage without a separate database service.
+This architecture suits a small app because the browser handles presentation while the backend centralizes authentication and reservation rules. SQLite supports local use; D1 provides hosted storage for the Worker deployment. Local accounts and reservations are not copied automatically to D1.
 
 ## 7. Installation and Setup
 
@@ -89,7 +92,7 @@ ROOMIQ_ADMIN_EMAIL="admin@example.com" npm start
 
 If port 3000 is already in use, set `PORT` to another unused port, such as 3001, and open that port in the browser. In PowerShell, run `$env:PORT = "3001"` before `npm.cmd start`; on macOS/Linux, run `PORT=3001 npm start`.
 
-The app creates its SQLite database under `data/` when it starts. The database is preloaded with 12 sample rooms so the booking flow can be explored immediately.
+The local Node app creates its SQLite database under `data/` when it starts. Both local and D1 databases start with 12 sample rooms so the booking flow can be explored immediately.
 
 ## 8. How to Use
 
@@ -122,9 +125,45 @@ Only contributions that have been confirmed are listed here. Team members should
 - The Explore map is schematic, not an official campus map.
 - A future version could evaluate recommendations with students, connect to authorized campus data, and improve the map and recommendation experience.
 
-## 12. Deployment
+## 12. Cloudflare Deployment
 
-No public deployment URL is available yet. The application currently runs locally at `http://localhost:3000` by default. A production deployment needs a Node.js-capable host and persistent storage for SQLite.
+The Cloudflare version uses Workers and D1. It does not use the local `server.js` SQLite database. A new D1 database starts with the sample rooms; accounts and reservations from a local database are not migrated.
+
+1. Install Node.js 22.5 or newer and Wrangler:
+
+   ```bash
+   npm install --save-dev wrangler
+   ```
+
+2. Sign in to Cloudflare:
+
+   ```bash
+   npx wrangler login
+   ```
+
+3. Create the D1 database:
+
+   ```bash
+   npx wrangler d1 create roomiq-db
+   ```
+
+   Copy the `database_id` from the command output into `wrangler.jsonc`, replacing `PASTE_D1_DATABASE_ID_HERE`.
+
+4. Apply the database schema and sample room records:
+
+   ```bash
+   npx wrangler d1 migrations apply roomiq-db --remote
+   ```
+
+5. Deploy the Worker and frontend assets:
+
+   ```bash
+   npx wrangler deploy
+   ```
+
+6. Open the `workers.dev` URL shown by Wrangler. The Cloudflare version registers student accounts and does not enable an administrator account.
+
+Cloudflare D1 free-plan allowances and limits are listed in [Cloudflare's D1 pricing documentation](https://developers.cloudflare.com/d1/platform/pricing/).
 
 ## 13. Repository
 
