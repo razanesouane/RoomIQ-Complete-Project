@@ -155,7 +155,7 @@ The Cloudflare version uses Workers and D1. It does not use the local `server.js
    npx wrangler d1 migrations apply roomiq-db --remote
    ```
 
-5. Deploy the Worker and frontend assets:
+5. Deploy the Worker and frontend assets (the asset filter uploads only `app.html` and `assets/`):
 
    ```bash
    npx wrangler deploy
