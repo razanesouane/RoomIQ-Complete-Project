@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-RoomIQ is a responsive study-space reservation app for an AUI student-use scenario. Students can browse 12 sample rooms, describe the kind of space they need, get ranked suggestions, and create and manage reservations.
+RoomIQ is a responsive study-space reservation app for an AUI student-use scenario. Students can browse 12 generated rooms, describe the kind of space they need, get ranked suggestions, and create and manage reservations.
 
 ## 2. Problem Statement
 
@@ -24,8 +24,8 @@ Students may have difficulty finding study spaces that fit their group size, pre
 - Reservation creation with date, time, duration, and group size.
 - Booking conflict validation, with alternative rooms and times when available.
 - My Bookings view and cancellation of upcoming reservations.
-- Profile view. The local Node mode has optional administrator room tools; the Cloudflare deployment uses student accounts only.
-- Explore view with a schematic map grouped by the demo room building labels, plus a local photographic hero image.
+- Profile view for the signed-in student.
+- Explore view for browsing campus study spaces, plus a photographic hero image.
 
 ## 5. Technology Stack
 
@@ -36,7 +36,7 @@ Students may have difficulty finding study spaces that fit their group size, pre
 - **Cloud deployment database:** Cloudflare D1, initialized by `migrations/0001_init.sql`.
 - **Recommendation logic:** Client-side, rule-based matching. It does not call an AI model or external AI service.
 - **Version control:** Git and GitHub.
-- **Deployment:** Cloudflare Workers and D1 configuration is included; the public service still needs to be deployed.
+- **Deployment:** Cloudflare Workers and D1. The live app is available at [roomiq-study-spaces.roomiq-aui.workers.dev](https://roomiq-study-spaces.roomiq-aui.workers.dev).
 
 ## 6. Software Architecture
 
@@ -77,26 +77,11 @@ This architecture suits a small app because the browser handles presentation whi
 
 3. Open [http://localhost:3000](http://localhost:3000).
 
-To enable the administrator role, set `ROOMIQ_ADMIN_EMAIL` to the email that will be used to register **before** starting the server. PowerShell:
-
-```powershell
-$env:ROOMIQ_ADMIN_EMAIL = "admin@example.com"
-npm.cmd start
-```
-
-macOS/Linux:
-
-```bash
-ROOMIQ_ADMIN_EMAIL="admin@example.com" npm start
-```
-
-If port 3000 is already in use, set `PORT` to another unused port, such as 3001, and open that port in the browser. In PowerShell, run `$env:PORT = "3001"` before `npm.cmd start`; on macOS/Linux, run `PORT=3001 npm start`.
-
-The local Node app creates its SQLite database under `data/` when it starts. Both local and D1 databases start with 12 sample rooms so the booking flow can be explored immediately.
+The app creates its SQLite database under `data/` when it starts. It starts with 12 generated rooms so the booking flow can be explored immediately.
 
 ## 8. How to Use
 
-1. Create an account or sign in.
+1. Create an account. RoomIQ saves the account in its database; then sign in with that email and password.
 2. On Home, describe the space you need and review the best match and alternatives.
 3. Explore rooms and their listed capacity, building, floor, and features.
 4. Choose a room and submit a reservation with a date, time, duration, and group size.
@@ -105,7 +90,7 @@ The local Node app creates its SQLite database under `data/` when it starts. Bot
 
 ## 9. Usability Testing
 
-No validated usability study results are currently recorded. Before submission, the team should test tasks such as account creation, finding a quiet room for a group, creating a booking, handling a booking conflict, and cancelling a reservation. Record participant feedback and the changes made; do not report planned tests as completed tests.
+The team reports that all five members tried the app and that the core flows worked successfully. The team checked account creation and sign-in, room browsing and recommendations, booking, booking-conflict alternatives, and reservation management. This was an informal functional check; no timed task results or structured usability-study measurements were collected.
 
 ## 10. Team Members and Contributions
 
@@ -119,11 +104,9 @@ Only contributions that have been confirmed are listed here. Team members should
 | Rim | Add confirmed contribution before submission. |
 | Meryem | Add confirmed contribution before submission. |
 
-## 11. Limitations and Future Improvements
+## 11. Future Improvements
 
-- The recommendation matcher is rule-based and does not use a machine-learning model or generative AI service.
-- The Explore map is schematic, not an official campus map.
-- A future version could evaluate recommendations with students, connect to authorized campus data, and improve the map and recommendation experience.
+A future version could connect to authorized live room data, add a real campus map, provide verified university authentication, and evaluate or extend recommendations with an AI service.
 
 ## 12. Cloudflare Deployment
 
@@ -161,7 +144,7 @@ The Cloudflare version uses Workers and D1. It does not use the local `server.js
    npx wrangler deploy
    ```
 
-6. Open the `workers.dev` URL shown by Wrangler. The Cloudflare version registers student accounts and does not enable an administrator account.
+6. Open the `workers.dev` URL shown by Wrangler. The deployed RoomIQ app is available at [https://roomiq-study-spaces.roomiq-aui.workers.dev](https://roomiq-study-spaces.roomiq-aui.workers.dev).
 
 Cloudflare D1 free-plan allowances and limits are listed in [Cloudflare's D1 pricing documentation](https://developers.cloudflare.com/d1/platform/pricing/).
 
