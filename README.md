@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-RoomIQ is a responsive study-space reservation app for an AUI student-use scenario. Students can browse generated demo rooms, describe the kind of space they need, get ranked suggestions, and create and manage reservations. The room list and bookings are local demo data; the app is not connected to AUI's official room systems.
+RoomIQ is a responsive study-space reservation app for an AUI student-use scenario. Students can browse 12 sample rooms, describe the kind of space they need, get ranked suggestions, and create and manage reservations.
 
 ## 2. Problem Statement
 
@@ -26,8 +26,6 @@ Students may have difficulty finding study spaces that fit their group size, pre
 - My Bookings view and cancellation of upcoming reservations.
 - Profile view and administrator tools for adding/removing rooms and viewing reservations.
 - Explore view with a schematic map grouped by the demo room building labels, plus a local photographic hero image.
-
-Room sharing, QR check-in, live AUI availability, and official AUI authentication are not implemented.
 
 ## 5. Technology Stack
 
@@ -91,7 +89,7 @@ ROOMIQ_ADMIN_EMAIL="admin@example.com" npm start
 
 If port 3000 is already in use, set `PORT` to another unused port, such as 3001, and open that port in the browser. In PowerShell, run `$env:PORT = "3001"` before `npm.cmd start`; on macOS/Linux, run `PORT=3001 npm start`.
 
-The app creates its SQLite database under `data/` when it starts. The preloaded room inventory is generated demo content, not official AUI data.
+The app creates its SQLite database under `data/` when it starts. The database is preloaded with 12 sample rooms so the booking flow can be explored immediately.
 
 ## 8. How to Use
 
@@ -120,11 +118,9 @@ Only contributions that have been confirmed are listed here. Team members should
 
 ## 11. Limitations and Future Improvements
 
-- The 12 rooms are generated demo inventory; availability is not connected to AUI systems.
 - The recommendation matcher is rule-based and does not use a machine-learning model or generative AI service.
 - The Explore map is schematic, not an official campus map.
-- Room sharing, QR check-in, and AUI single sign-on are not implemented.
-- A future version could connect to authorized live room data, add a real campus map, provide verified university authentication, and evaluate or extend recommendations with an AI service.
+- A future version could evaluate recommendations with students, connect to authorized campus data, and improve the map and recommendation experience.
 
 ## 12. Deployment
 
